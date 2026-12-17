@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3f5e50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stojnica">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Stojnica</title>
+<style>
+:root{--bg:#f3f0ea;--bg2:#e9e4db;--surface:#fff;--ink:#23201c;--ink2:#4a443d;--ink3:#8a8378;--line:#dcd6cb;--accent:#3f5e50;--accent-soft:#e3ece7;--danger:#b4412f;--warn:#b9822a;--r:14px;--shadow:0 1px 2px rgba(40,30,20,.06),0 4px 14px rgba(40,30,20,.05);--serif:Georgia,'Iowan Old Style','Times New Roman',serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1b18;--bg2:#2a2723;--surface:#26231f;--ink:#f1ece4;--ink2:#cfc8bd;--ink3:#948c80;--line:#3a352f;--accent:#7fae98;--accent-soft:#2a3a33;--danger:#e07a68;--warn:#d9a24a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font:600 28px var(--serif);margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sub{color:var(--ink3);font-size:14px;margin-top:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn,.input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:11px;height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.input,select{cursor:text;min-width:0}select{cursor:pointer}
+.btn:disabled{opacity:.4}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.danger{color:var(--danger)}
+.seg{display:inline-flex;background:var(--bg2);border-radius:12px;padding:3px}.seg button{border:0;background:transparent;color:var(--ink2);font:inherit;height:38px;padding:0 16px;border-radius:9px}.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+.sw{display:inline-flex;gap:8px;align-items:center;height:44px}.sw input{width:22px;height:22px;accent-color:var(--accent)}
+.chip{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg2);color:var(--ink2)}.chip.warn{background:#f5e6c8;color:#7a5517}.chip.ok{background:var(--accent-soft);color:var(--accent)}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin:10px 0 16px;color:var(--ink3);font-size:13px}.stats b{display:block;font:600 24px var(--serif);color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.im{position:relative;aspect-ratio:4/3;background:var(--bg2);display:grid;place-items:center;color:var(--ink3);overflow:hidden}.im img{width:100%;height:100%;object-fit:cover}
+.q{position:absolute;top:8px;right:8px;min-width:38px;height:38px;padding:0 10px;border-radius:19px;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 20px var(--serif);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.out .q{background:var(--ink3)}.out .im img{opacity:.35}
+.sold{position:absolute;left:0;right:0;bottom:0;background:rgba(40,30,25,.75);color:#fff;text-align:center;font-size:13px;padding:5px}
+.b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.n{font-weight:600;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.s{font-size:13px;color:var(--ink3)}.s b{color:var(--ink)}
+.minus{margin-top:auto;height:60px;font-size:28px;font-weight:600;justify-content:center;width:100%;border-radius:12px}
+.minus:not(:disabled):active{background:var(--accent);color:#fff}
+.zin{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.zin .input{width:96px;text-align:right;font-size:18px;height:46px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:34px 22px;text-align:center;color:var(--ink2);line-height:1.6}
+.empty h2{font:600 22px var(--serif);margin:0 0 8px;color:var(--ink)}
+.foot{margin-top:28px;color:var(--ink3);font-size:12.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#23201c;color:#fff;padding:11px 18px;border-radius:12px;font-size:15px;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = n => Number(n || 0).toLocaleString('sl-SI', { style: 'currency', currency: 'EUR' });
+const nowISO = () => new Date().toISOString();
+const fmtT = iso => { try { return new Date(iso).toLocaleString('sl-SI', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
+
+/* ---------- shramba (IndexedDB) ---------- */
+const DB = {
+  db: null,
+  open() { return new Promise(res => { try { const r = indexedDB.open('stojnica-ipad', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => res(); } catch (e) { res(); } }); },
+  get(k) { return new Promise(res => { if (!this.db) return res(null); const q = this.db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result ?? null); q.onerror = () => res(null); }); },
+  set(k, v) { return new Promise(res => { if (!this.db) return res(); const t = this.db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => res(); }); },
+  keys() { return new Promise(res => { if (!this.db) return res([]); const q = this.db.transaction('kv').objectStore('kv').getAllKeys(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); }); }
+};
+const st = { ev: {}, cur: '', mod: 'prodaja', q: '', hideP: true, hideZ: false, undo: [], swReady: false };
+const save = debounce(id => { const e = st.ev[id]; if (e) DB.set('ev:' + id, e); }, 120);
+const touch = e => { e.spremenjeno = nowISO(); save(e.id); };
+const cur = () => st.ev[st.cur];
+const kol = a => Math.max(0, a.zac - a.prodano);
+try { st.cur = localStorage.getItem('st-cur') || ''; } catch (e) { }
+
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+
+/* ---------- pogled ---------- */
+const PH = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
+function tileHtml(a, prod) {
+  const k = kol(a);
+  return `<div class="tile ${k === 0 ? 'out' : ''}" data-pid="${esc(a.pid)}"><div class="im">${a.slika ? `<img src="${a.slika}" alt="">` : PH}<span class="q">${k}</span>${k === 0 && a.zac > 0 ? '<span class="sold">Razprodano</span>' : ''}</div>
+  <div class="b"><div class="n">${esc(a.naziv)}</div><div class="s">${esc(a.velikost || '')}${a.velikost ? ' · ' : ''}<b>${eur(a.cena)}</b></div>
+  ${prod ? `<button class="btn minus" data-sell ${k ? '' : 'disabled'}>−1</button>` : `<div class="zin"><span class="s">Zaloga</span><input class="input" inputmode="numeric" data-zac value="${a.zac}" aria-label="Zaloga"></div>${a.prodano ? `<div class="s">prodano ${a.prodano}</div>` : ''}`}</div></div>`;
+}
+const statsHtml = e => { const z = e.artikli.reduce((s, a) => s + a.zac, 0), p = e.artikli.reduce((s, a) => s + a.prodano, 0), r = e.artikli.reduce((s, a) => s + a.prodano * a.cena, 0);
+  return `<div><b>${z - p}</b>na zalogi</div><div><b>${p}</b>prodanih kosov</div><div><b>${eur(r)}</b>iztržek</div><div><b>${e.artikli.filter(a => a.zac > 0 && kol(a) === 0).length}</b>razprodano</div>`; };
+const unsent = e => e && e.artikli.some(a => a.prodano > 0) && (!e.poslano || e.spremenjeno > e.poslano);
+
+function render() {
+  const app = $('#app'), e = cur(), ids = Object.keys(st.ev);
+  const status = st.swReady ? '<span class="chip ok">Pripravljeno za delo brez povezave</span>' : '<span class="chip">Pripravljam delo brez povezave …</span>';
+  if (!e) {
+    app.innerHTML = `<div class="top"><div><h1>Stojnica</h1><div class="sub">${status}</div></div></div>
+    <div class="empty"><h2>Še ni naloženih podatkov</h2>Na računalniku v aplikaciji odpri zavihek <b>Stojnica</b> in pritisni <b>Na tablico</b>.<br>Datoteko pošlji na iPad (AirDrop ali iCloud Drive), nato tukaj pritisni <b>Naloži prenos</b> in jo izberi.<div style="margin-top:18px"><button class="btn primary" data-a="load">Naloži prenos</button></div></div>
+    <div class="foot">Podatki ostanejo samo v tej napravi.</div>`; return;
+  }
+  const prod = st.mod === 'prodaja', hide = prod ? st.hideP : st.hideZ, q = norm(st.q);
+  const list = e.artikli.filter(a => (!q || norm(a.naziv + ' ' + a.sifra).includes(q)) && (!hide || kol(a) > 0));
+  app.innerHTML = `<div class="top"><div><h1>${esc(e.naziv)}</h1><div class="sub">${status}${unsent(e) ? ` <span class="chip warn">Prodaja še ni poslana nazaj</span>` : e.poslano ? ` <span class="chip">Poslano ${fmtT(e.poslano)}</span>` : ''}</div></div>
+    <div class="row"><div class="seg" id="mod">${[['prodaja', 'Prodaja'], ['zaloga', 'Zaloga']].map(([v, l]) => `<button data-mod="${v}" class="${st.mod === v ? 'on' : ''}">${l}</button>`).join('')}</div><button class="btn" data-a="load">Naloži</button><button class="btn primary" data-a="send">Pošlji nazaj</button></div></div>
+    <div class="row" style="margin-bottom:6px">${ids.length > 1 ? `<select id="sel">${ids.map(i => `<option value="${esc(i)}" ${i === st.cur ? 'selected' : ''}>${esc(st.ev[i].naziv)}</option>`).join('')}</select>` : ''}
+    <input class="input" id="q" placeholder="Išči artikel …" value="${esc(st.q)}" style="flex:1;min-width:160px">
+    <label class="sw"><input type="checkbox" id="hide" ${hide ? 'checked' : ''}> Skrij prazne</label>
+    ${prod ? `<button class="btn" data-a="undo" id="undo" ${st.undo.length ? '' : 'disabled'}>↶ Razveljavi</button>` : `<button class="btn" data-a="reset">Ponastavi prodajo</button>`}</div>
+    <div class="stats" id="stats">${statsHtml(e)}</div>
+    ${list.length ? `<div class="tiles" id="tiles">${list.map(a => tileHtml(a, prod)).join('')}</div>` : `<div class="empty">${e.artikli.length ? 'Ni artiklov za prikaz.' : 'Seznam je prazen.'}</div>`}
+    <div class="foot">Prenos ustvarjen ${fmtT(e.ustvarjeno)} · podatki so samo v tej napravi</div>`;
+  const qi = $('#q'); if (qi) qi.oninput = debounce(ev => { st.q = ev.target.value; keepScroll(render); const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 200);
+}
+const keepScroll = f => { const y = window.scrollY; f(); window.scrollTo(0, y); };
+function upd(pid) {
+  const e = cur(), a = e.artikli.find(x => x.pid === pid), el = $(`.tile[data-pid="${CSS.escape(pid)}"]`);
+  if (a && el) el.outerHTML = tileHtml(a, st.mod === 'prodaja');
+  $('#stats').innerHTML = statsHtml(e); const u = $('#undo'); if (u) u.disabled = !st.undo.length;
+  const sub = $('.sub'); if (sub && !sub.querySelector('.chip.warn') && unsent(e)) keepScroll(render);
+}
+
+/* ---------- dogodki ---------- */
+document.addEventListener('click', async ev => {
+  const e = cur(), t = ev.target;
+  const m = t.closest('[data-mod]'); if (m) { st.mod = m.dataset.mod; return keepScroll(render); }
+  const s = t.closest('[data-sell]');
+  if (s && e) { const pid = s.closest('.tile').dataset.pid, a = e.artikli.find(x => x.pid === pid); if (a && kol(a) > 0) { a.prodano++; st.undo.push(pid); touch(e); upd(pid); } return; }
+  const b = t.closest('[data-a]'); if (!b) return;
+  const act = b.dataset.a;
+  if (act === 'load') $('#file').click();
+  if (act === 'undo' && e) { const pid = st.undo.pop(), a = pid && e.artikli.find(x => x.pid === pid); if (a && a.prodano > 0) { a.prodano--; touch(e); toast('Razveljavljeno'); } upd(pid); }
+  if (act === 'reset' && e && confirm(`Ponastavim prodajo za »${e.naziv}« na 0? Zaloga ostane.`)) { e.artikli.forEach(a => a.prodano = 0); st.undo = []; touch(e); keepScroll(render); }
+  if (act === 'send' && e) sendBack(e);
+});
+document.addEventListener('change', ev => {
+  const e = cur(), t = ev.target;
+  if (t.id === 'sel') { st.cur = t.value; st.undo = []; try { localStorage.setItem('st-cur', st.cur); } catch (x) { } return render(); }
+  if (t.id === 'hide') { st.mod === 'prodaja' ? st.hideP = t.checked : st.hideZ = t.checked; return keepScroll(render); }
+  if (t.id === 'file') { const f = t.files[0]; t.value = ''; if (f) loadFile(f); return; }
+  if (t.matches && t.matches('[data-zac]') && e) { const pid = t.closest('.tile').dataset.pid, a = e.artikli.find(x => x.pid === pid); a.zac = Math.max(0, Math.round(parseFloat(String(t.value).replace(',', '.')) || 0)); a.prodano = Math.min(a.prodano, a.zac); touch(e); upd(pid); }
+});
+
+async function loadFile(f) {
+  let j; try { j = JSON.parse(await f.text()); } catch (x) { return toast('Datoteka ni veljavna.'); }
+  if (!j || j.tip !== 'stojnica-prenos' || !j.stojnica || !Array.isArray(j.artikli)) return toast('To ni datoteka »Na tablico« iz aplikacije.');
+  const id = String(j.stojnica.id), old = st.ev[id];
+  if (old && unsent(old) && !confirm(`Za »${old.naziv}« je prodaja, ki še ni poslana nazaj. Nov prenos jo bo prepisal. Nadaljujem?`)) return;
+  const e = { id, naziv: j.stojnica.naziv, ustvarjeno: j.ustvarjeno, poslano: null, spremenjeno: nowISO(), artikli: j.artikli.map(a => ({ pid: String(a.pid), sifra: a.sifra || '', naziv: a.naziv || '', velikost: a.velikost || '', kategorija: a.kategorija || '', cena: Number(a.cena) || 0, zac: Math.max(0, +a.zac || 0), prodano: Math.max(0, +a.prodano || 0), slika: a.slika || '' })) };
+  st.ev[id] = e; st.cur = id; st.undo = []; try { localStorage.setItem('st-cur', id); } catch (x) { }
+  await DB.set('ev:' + id, e); render(); toast(`Naloženo: ${e.artikli.length} artiklov`);
+}
+async function sendBack(e) {
+  const out = { app: '3D Kalkulator Pro', tip: 'stojnica-prodaja', verzija: 1, ustvarjeno: nowISO(), prenos: e.ustvarjeno, stojnica: { id: e.id, naziv: e.naziv }, artikli: e.artikli.map(a => ({ pid: a.pid, zac: a.zac, prodano: a.prodano })) };
+  const name = `stojnica-prodaja-${e.naziv.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${new Date().toISOString().slice(0, 10)}.json`;
+  const file = new File([JSON.stringify(out)], name, { type: 'application/json' });
+  let done = false;
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Prodaja na stojnici' }); done = true; } } catch (x) { if (x && x.name === 'AbortError') return; }
+  if (!done) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); done = true; }
+  if (done) { e.poslano = nowISO(); e.spremenjeno = e.poslano; DB.set('ev:' + e.id, e); keepScroll(render); }
+}
+
+/* ---------- zagon ---------- */
+(async function () {
+  await DB.open();
+  for (const k of await DB.keys()) if (String(k).startsWith('ev:')) { const e = await DB.get(k); if (e) st.ev[e.id] = e; }
+  if (!st.ev[st.cur]) st.cur = Object.keys(st.ev)[0] || '';
+  render();
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (x) { }
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('sw.js').catch(() => { });
+    navigator.serviceWorker.ready.then(() => { st.swReady = true; const c = document.querySelector('.sub .chip'); if (c) { c.className = 'chip ok'; c.textContent = 'Pripravljeno za delo brez povezave'; } });
+  }
+})();
+</script>
+</body>
+</html>
